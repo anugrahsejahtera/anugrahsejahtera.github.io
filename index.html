@@ -75,6 +75,19 @@
   .ghost{background:transparent;color:var(--brand);border:1px solid var(--line);margin-top:6px}
   .ghost:hover{background:#f1f5f7}
 
+  /* Halaman unduhan (dibuka dari link email) */
+  .unduh{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .unduh h3{margin:0 0 4px;font-size:19px;color:var(--ink);text-transform:none;letter-spacing:0}
+  .unduh p{margin:0 0 12px;color:var(--muted);font-size:14px}
+  .btn{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#f7fafb;
+       border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+  .btn:hover{border-color:var(--brand-2);background:#fff}
+  .btn b{display:block;font-size:15px}
+  .btn span{display:block;font-size:13px;color:var(--muted)}
+  .btn .ico{background:var(--brand);color:#fff}
+  .unduh .catatan{font-size:12px;margin:12px 0 0}
+  .unduh.salah h3{color:var(--err)}
+
   /* Tautan lain */
   .links a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);
            background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;
@@ -155,6 +168,13 @@
       <p>Belum masuk dalam 2 menit? Periksa folder <b>Spam</b> atau <b>Promosi</b>.</p>
       <button class="ghost" id="ulang" type="button" disabled>Kirim ulang (60)</button>
       <button class="ghost" id="ganti" type="button">Ganti email</button>
+    </div>
+
+    <div class="unduh" id="unduh" aria-live="polite">
+      <h3 id="u-judul">Memeriksa link Anda…</h3>
+      <p id="u-teks">Sebentar, daftar unduhan sedang disiapkan.</p>
+      <div id="u-daftar"></div>
+      <p class="catatan" id="u-catatan" hidden>Untuk installer berukuran besar, Google Drive menampilkan pemberitahuan pemindaian virus — klik <b>Tetap download</b> untuk melanjutkan. Masa uji coba RANCANG 14 hari dihitung sejak aplikasi pertama dibuka.</p>
     </div>
   </section>
 
@@ -258,6 +278,44 @@ $("ganti").addEventListener("click", () => {
   $("f").style.display = "block";
   $("email").focus();
 });
+/* ====== Mode unduhan: halaman dibuka dari link email (?t=TOKEN) ====== */
+const tokenEmail = qs.get("t");
+if (tokenEmail){
+  $("f").style.display = "none";
+  $("unduh").style.display = "block";
+  $("daftar").querySelector("h3").textContent = "Unduhan Anda";
+  $("unduh").scrollIntoView({ block: "start" });
+  bukaUnduhan(tokenEmail);
+}
+
+async function bukaUnduhan(t){
+  const ikon = '<div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>';
+  const aman = (x) => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  try{
+    const res = await fetch(SCRIPT_URL + "?format=json&t=" + encodeURIComponent(t));
+    const r = await res.json();
+    if (!r.ok){
+      $("unduh").classList.add("salah");
+      $("u-judul").textContent = r.judul || "Link tidak bisa dipakai";
+      $("u-teks").textContent = r.pesan || "";
+      const b = document.createElement("button");
+      b.textContent = "Daftar ulang"; b.type = "button";
+      b.onclick = () => { history.replaceState(null, "", location.pathname); $("unduh").style.display = "none"; $("f").style.display = "block"; };
+      $("u-daftar").appendChild(b);
+      return;
+    }
+    $("u-judul").textContent = r.nama ? "Halo, " + r.nama + "!" : "Email Anda terverifikasi";
+    $("u-teks").textContent = "Terima kasih sudah mendaftar. Silakan unduh:";
+    $("u-daftar").innerHTML = (r.unduhan || []).map(u =>
+      '<a class="btn" href="' + aman(u.url) + '" target="_blank" rel="noopener">' + ikon +
+      '<div><b>' + aman(u.judul) + '</b><span>' + aman(u.ket) + '</span></div></a>').join("");
+    $("u-catatan").hidden = false;
+  }catch(err){
+    $("unduh").classList.add("salah");
+    $("u-judul").textContent = "Koneksi bermasalah";
+    $("u-teks").textContent = "Muat ulang halaman ini sebentar lagi. Link di email Anda tetap berlaku.";
+  }
+}
 </script>
 </body>
 </html>
