@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anugrah Sejahtera — Unduh RANCANG & Panduan</title>
+<meta name="description" content="Unduh RANCANG gratis: aplikasi gambar bangunan, coba 14 hari semua fitur. Lengkap dengan panduan PDF dan video.">
+<meta property="og:title" content="Unduh RANCANG — coba 14 hari semua fitur">
+<meta property="og:description" content="Aplikasi gambar bangunan dari Anugrah Sejahtera. Isi No. WhatsApp & email, link unduh dikirim ke inbox Anda.">
+<style>
+  :root{
+    --ink:#14202b; --muted:#5b6b78; --line:#dfe5ea; --bg:#f6f4ef; --card:#ffffff;
+    --brand:#1d4e5f; --brand-2:#2b6f84; --accent:#e0a43a; --ok:#2f7d4f; --err:#b23b3b;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 18px 40px}
+
+  /* Kepala */
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .logo{width:52px;height:52px;border-radius:14px;background:var(--brand);color:#fff;
+        display:grid;place-items:center;font-weight:800;letter-spacing:.5px;font-size:18px;flex:none}
+  .head h1{font-size:18px;margin:0;line-height:1.2}
+  .head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+
+  /* Hero */
+  .hero{background:var(--brand);color:#fff;border-radius:20px;padding:22px 20px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;
+        border:28px solid rgba(255,255,255,.07);border-radius:50%}
+  .tag{display:inline-block;background:var(--accent);color:#3a2700;font-weight:700;font-size:12px;
+       padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .hero h2{margin:0 0 8px;font-size:24px;line-height:1.2}
+  .hero p{margin:0;color:#d8e6ea;font-size:15px}
+
+  /* Daftar unduhan */
+  .sec{margin-top:26px}
+  .sec h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+  .item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+        border-radius:var(--r);padding:14px;margin-bottom:10px}
+  .ico{width:40px;height:40px;border-radius:10px;background:#eaf1f3;color:var(--brand);
+       display:grid;place-items:center;flex:none}
+  .item b{display:block;font-size:15px}
+  .item span{display:block;font-size:13px;color:var(--muted)}
+  .lock{margin-left:auto;color:#9aa8b2;flex:none;align-self:center}
+
+  /* Formulir */
+  form,.done{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+  .opt{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;
+        border:1px solid var(--line);border-radius:10px;background:#fbfcfd;color:var(--ink)}
+  input:focus{outline:2px solid var(--brand-2);outline-offset:1px;border-color:transparent;background:#fff}
+  .field{margin-bottom:14px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .bad input{border-color:var(--err);background:#fff6f6}
+  .bad .hint{color:var(--err)}
+  .agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;color:var(--muted);margin:4px 0 16px}
+  .agree input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--brand)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  button{width:100%;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:14px;
+         background:var(--brand);color:#fff;cursor:pointer}
+  button:hover{background:var(--brand-2)}
+  button:disabled{opacity:.6;cursor:wait}
+  .msg{font-size:14px;margin-top:12px;color:var(--err);min-height:1px}
+
+  .done{display:none;text-align:center}
+  .done .big{width:56px;height:56px;border-radius:50%;background:#e6f3ea;color:var(--ok);
+             display:grid;place-items:center;margin:4px auto 10px}
+  .done h3{margin:0 0 6px;font-size:19px}
+  .done p{margin:0 0 10px;color:var(--muted);font-size:14px}
+  .done .mail{color:var(--ink);font-weight:700;word-break:break-all}
+  .ghost{background:transparent;color:var(--brand);border:1px solid var(--line);margin-top:6px}
+  .ghost:hover{background:#f1f5f7}
+
+  /* Tautan lain */
+  .links a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);
+           background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;
+           margin-bottom:10px;font-weight:600;font-size:15px}
+  .links a:hover{border-color:var(--brand-2)}
+  .links small{color:var(--muted);font-weight:400}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="logo" aria-hidden="true">AS</div>
+    <div>
+      <h1>Anugrah Sejahtera</h1>
+      <p>Aplikasi gambar bangunan &amp; alat kerja digital</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="tag">GRATIS 14 HARI</span>
+    <h2>Unduh RANCANG &mdash; coba semua fitur</h2>
+    <p>Gambar denah sampai 3D bangunan dengan cara kerja ala SketchUp. Isi No. WhatsApp &amp; email aktif, link unduh langsung dikirim ke inbox Anda.</p>
+  </section>
+
+  <section class="sec">
+    <h3>Yang Anda dapatkan</h3>
+    <div class="item">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg></div>
+      <div><b>RANCANG untuk Windows</b><span>Uji coba 14 hari, semua fitur terbuka</span></div>
+      <svg class="lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <div class="item">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+      <div><b>Panduan PDF</b><span>Langkah demi langkah dari denah ke gambar kerja</span></div>
+      <svg class="lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <div class="item">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div>
+      <div><b>Video panduan</b><span>Tonton cara pakai dari awal</span></div>
+      <svg class="lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+  </section>
+
+  <section class="sec" id="daftar">
+    <h3>Buka akses unduhan</h3>
+
+    <form id="f" novalidate>
+      <div class="field">
+        <label for="nama">Nama <span class="opt">(boleh dikosongkan)</span></label>
+        <input id="nama" name="nama" type="text" autocomplete="name" maxlength="80" placeholder="Nama Anda">
+      </div>
+      <div class="field" id="f-hp">
+        <label for="hp">No. WhatsApp</label>
+        <input id="hp" name="hp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08xx xxxx xxxx" required>
+        <div class="hint">Nomor aktif, diawali 08 atau +62.</div>
+      </div>
+      <div class="field" id="f-email">
+        <label for="email">Email aktif</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nama@gmail.com" required>
+        <div class="hint">Link unduh dikirim ke email ini.</div>
+      </div>
+      <!-- Jebakan bot: dibiarkan kosong oleh manusia -->
+      <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="agree">
+        <input type="checkbox" id="setuju" required>
+        <span>Saya setuju No. WhatsApp &amp; email saya disimpan Anugrah Sejahtera untuk mengirim link unduhan, info pembaruan, dan survei pengguna. Data tidak dibagikan ke pihak lain.</span>
+      </label>
+      <button type="submit" id="kirim">Kirim link unduh ke email saya</button>
+      <div class="msg" id="msg" role="alert"></div>
+    </form>
+
+    <div class="done" id="done" aria-live="polite">
+      <div class="big"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
+      <h3>Cek inbox email Anda</h3>
+      <p>Link unduhan sudah dikirim ke<br><span class="mail" id="mail-to"></span></p>
+      <p>Belum masuk dalam 2 menit? Periksa folder <b>Spam</b> atau <b>Promosi</b>.</p>
+      <button class="ghost" id="ulang" type="button" disabled>Kirim ulang (60)</button>
+      <button class="ghost" id="ganti" type="button">Ganti email</button>
+    </div>
+  </section>
+
+  <section class="sec links">
+    <h3>Tautan lain</h3>
+    <a href="https://anugrah-sejahtera.myr.id" target="_blank" rel="noopener">Toko resmi (Mayar) <small>Beli lisensi &rsaquo;</small></a>
+    <a href="https://instagram.com/anugrahsejahtera" target="_blank" rel="noopener">Instagram <small>@anugrahsejahtera &rsaquo;</small></a>
+  </section>
+
+  <footer>Kontak: <a href="mailto:anugrahsejahtera749@gmail.com" style="color:inherit">anugrahsejahtera749@gmail.com</a><br>&copy; <span id="th"></span> Anugrah Sejahtera &middot; Sorong, Papua Barat Daya</footer>
+</div>
+
+<script>
+/* ====== PENGATURAN — ganti dengan URL Web App Apps Script (berakhiran /exec) ====== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxGTtF13o0Zmnopqdx_EXE-gTZ7ZuKd69OWT-Zch5hcol1PQfxirTKd3Ug6cX8XOh_7/exec";
+/* ================================================================================= */
+
+const $ = (id) => document.getElementById(id);
+$("th").textContent = new Date().getFullYear();
+
+// Ubah 08xx / +62xx / 62xx menjadi format 62xx
+function normalHP(v){
+  let d = (v || "").replace(/[^\d+]/g, "");
+  if (d.startsWith("+")) d = d.slice(1);
+  if (d.startsWith("0")) d = "62" + d.slice(1);
+  if (d.startsWith("8")) d = "62" + d;
+  return d.replace(/\D/g, "");
+}
+const hpValid = (d) => /^628\d{7,11}$/.test(d);
+const emailValid = (v) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);
+
+function tandai(idField, salah, teks){
+  const f = $(idField);
+  f.classList.toggle("bad", salah);
+  if (teks) f.querySelector(".hint").textContent = teks;
+}
+
+// Sumber kunjungan (mis. ?utm_source=ig_reels) ikut tercatat
+const qs = new URLSearchParams(location.search);
+const sumber = qs.get("utm_source") || qs.get("src") || (document.referrer ? new URL(document.referrer).hostname : "langsung");
+
+let dataTerakhir = null;
+
+async function kirim(data){
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" }, // tanpa preflight CORS
+    body: JSON.stringify(data)
+  });
+  return res.json();
+}
+
+function hitungMundur(){
+  const b = $("ulang"); let s = 60; b.disabled = true;
+  const t = setInterval(() => {
+    s--; b.textContent = s > 0 ? `Kirim ulang (${s})` : "Kirim ulang";
+    if (s <= 0){ clearInterval(t); b.disabled = false; }
+  }, 1000);
+}
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("msg").textContent = "";
+  const hp = normalHP($("hp").value);
+  const email = $("email").value.trim().toLowerCase();
+  let ok = true;
+
+  if (!hpValid(hp)){ tandai("f-hp", true, "Nomor belum benar. Contoh: 0812 3456 7890"); ok = false; }
+  else tandai("f-hp", false, "Nomor aktif, diawali 08 atau +62.");
+  if (!emailValid(email)){ tandai("f-email", true, "Format email belum benar. Contoh: nama@gmail.com"); ok = false; }
+  else tandai("f-email", false, "Link unduh dikirim ke email ini.");
+  if (!$("setuju").checked){ $("msg").textContent = "Centang persetujuan dulu untuk melanjutkan."; ok = false; }
+  if (!ok) return;
+
+  dataTerakhir = { nama: $("nama").value.trim(), hp, email, website: $("website").value, sumber };
+  const btn = $("kirim"); btn.disabled = true; btn.textContent = "Mengirim…";
+  try{
+    const r = await kirim(dataTerakhir);
+    if (!r.ok) throw new Error(r.pesan || "Gagal mengirim.");
+    $("mail-to").textContent = email;
+    $("f").style.display = "none";
+    $("done").style.display = "block";
+    hitungMundur();
+  }catch(err){
+    $("msg").textContent = err.message && err.message !== "Failed to fetch"
+      ? err.message : "Koneksi bermasalah. Coba lagi sebentar.";
+  }finally{
+    btn.disabled = false; btn.textContent = "Kirim link unduh ke email saya";
+  }
+});
+
+$("ulang").addEventListener("click", async () => {
+  if (!dataTerakhir) return;
+  $("ulang").disabled = true; $("ulang").textContent = "Mengirim…";
+  try{ await kirim(dataTerakhir); }catch(_){}
+  hitungMundur();
+});
+
+$("ganti").addEventListener("click", () => {
+  $("done").style.display = "none";
+  $("f").style.display = "block";
+  $("email").focus();
+});
+</script>
+</body>
+</html>
